@@ -16,6 +16,9 @@ PARTS = [
 
 def main():
     line = " ".join(PARTS)
+    # Entry contract: exactly one line, 1-140 chars, no stray whitespace.
+    assert 1 <= len(line) <= 140, f"entry length {len(line)} outside 1-140"
+    assert "\n" not in line and line == line.strip(), "entry must be a single trimmed line"
     os.makedirs("/output", exist_ok=True)
     with open("/output/entry.txt", "w", encoding="utf-8", newline="\n") as f:
         f.write(line + "\n")
